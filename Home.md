@@ -21,8 +21,10 @@ path: App\Http\Controllers\SinhvienController
        return(view('', compact('')));
    }
 }
+
 ## user story6: View
 Là phần hiển thị giao diện cho người dùng, trình bày dữ liệu mà controller gửi tới 
+
 ```
 php artisan make:controller SinhVienController
 <?php
