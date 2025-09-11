@@ -33,3 +33,4 @@ Là phần hiển thị giao diện cho người dùng, trình bày dữ liệu 
        return(view('', compact('')));
    }
 }
+```
