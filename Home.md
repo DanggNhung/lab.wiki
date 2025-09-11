@@ -23,14 +23,18 @@ path: App\Http\Controllers\SinhvienController
 }
 ## user story6: View
 Là phần hiển thị giao diện cho người dùng, trình bày dữ liệu mà controller gửi tới 
-```php
-<?php 
-   namespace App\Http\Controllers;
-   use Illuminate\Http\Request;
-   class SinhvienController extends Controllers
+```
+php artisan make:controller SinhVienController
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class SinhVieController extends Controller
 {
-   public function hienthiSinhven(){
-       return(view('', compact('')));
-   }
+    public function hienthiSinhVien(){
+        return(view('',compact()));
+    }
 }
 ```
