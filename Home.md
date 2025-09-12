@@ -11,13 +11,14 @@ Bán hàng
 ## user story 5: Controllers
 VÍ DỤ:
 SinhvienController.php
-path: App\Http\Controllers\SinhvienController
+path: App\Http\Controllers\MatHangController
+```
    <?php 
    namespace App\Http\Controllers;
    use Illuminate\Http\Request;
-   class SinhvienController extends Controllers
+   class MatHangController extends Controllers
 {
-   public function hienthiSinhven(){
+   public function hienthiMatHang(){
        return(view('', compact('')));
    }
 }
@@ -33,9 +34,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-class SinhVieController extends Controller
+class MatHangController extends Controller
 {
-    public function hienthiSinhVien(){
+    public function hienthiMatHang(){
         return(view('',compact()));
     }
 }
