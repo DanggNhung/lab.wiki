@@ -279,5 +279,10 @@ class Wishlist extends Model
     }
 }
 ```
-### Review
+## User story 9
+### Định nghĩa
 ORM (Object–Relational Mapping) là kỹ thuật giúp ánh xạ bảng trong cơ sở dữ liệu thành class và mỗi dòng dữ liệu thành object. Ta có thể thao tác với dữ liệu bằng object thay vì SQL giúp code ngắn gọn, dễ hiểu, an toàn.
+
+### Code
+## User story 10
+CRUD là tập hợp bốn thao tác cơ bản khi làm việc với dữ liệu trong một hệ thống: Create để tạo mới, Read để đọc hoặc truy vấn, Update để chỉnh sửa, và Delete để xóa dữ liệu. Đây là những chức năng nền tảng, gần như ứng dụng nào có cơ sở dữ liệu cũng phải hỗ trợ
