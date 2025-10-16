@@ -116,24 +116,52 @@ Khi người dùng gửi request tới server, framework sẽ dựa vào danh s�
 <img width="645" height="453" alt="image" src="https://github.com/user-attachments/assets/e607ebb6-7c05-4480-9e8c-bffb65dedd63" />
 
 ## Code
-Bán hàng 
+```use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CartController;
 
-## user story 5: Controllers
+Route::get('/', [ProductController::class, 'index'])->name('products.index');
+Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
+Route::post('/products', [ProductController::class, 'store'])->name('products.store');
+
+Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+Route::get('/cart/add/{id}', [CartController::class, 'add'])->name('cart.add');
+```
+
+## user story 6: Controllers
 VÍ DỤ:
-SinhvienController.php
-path: App\Http\Controllers\MatHangController
+CartController.php
+path: /workspaces/lab/shop-app/app/Http/Controllers/CartController.php
 ```
-   <?php 
-   namespace App\Http\Controllers;
-   use Illuminate\Http\Request;
-   class MatHangController extends Controllers
+   <?php
+
+namespace App\Http\Controllers;
+use App\Models\Product;
+use App\Models\Cart;
+use Illuminate\Http\Request;
+
+class CartController extends Controller
 {
-   public function hienthiMatHang(){
-       return(view('', compact('')));
-   }
+    public function index()
+    {
+        $cart = Cart::all();
+        return view('cart.index', compact('cart'));
+    }
+
+    public function add($id)
+    {
+        $product = Product::findOrFail($id);
+        $cart = new Cart([
+            'session_id' => session()->getId(),
+            'product_id' => $product->id,
+            'quantity' => 1
+        ]);
+        $cart->save();
+        return redirect()->route('cart.index')->with('success', 'Added to cart!');
+    }
 }
+
 ```
-## user story6: View
+## user story7: View
 Là phần hiển thị giao diện cho người dùng, trình bày dữ liệu mà controller gửi tới 
 
 ```
